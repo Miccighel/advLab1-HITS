@@ -13,9 +13,9 @@ Model hubness measures the tendency of a model to perform well on easy questions
 
 ## Dataset Structure
 
-`Data/` contains the binary matrices used in the paper, model metadata, and supplementary ordinal and TREC data. `Results/` contains the original serialized analysis results. `Code/` contains a notebook for reproducing Figures 2 and 3 and its software dependencies.
+`Data/` contains the binary matrices used in the paper, model metadata, and the ordinal and TREC evaluation data used in additional analyses. `Results/` contains the original serialized analysis results. `Code/` contains a notebook for reproducing Figures 2 and 3 and its software dependencies.
 
-## Binary Effectiveness Matrices
+## Binary Effectiveness Data
 
 `Data/Binary/` contains the seven matrices used in the paper. Each CSV has one row per model and one column per question. The first column, `model`, identifies the model. Each remaining column is named using the recorded question identifier. Values are 1 when the selected answer is correct and 0 otherwise. The paper uses a pool of 34 instruction tuned LLMs of different sizes and architectures, including the Llama, Mistral and Qwen families.
 
@@ -34,9 +34,9 @@ The matrices contain 1,809,684 correctness values, with no missing entries. Ques
 
 `Data/models_list.csv` contains the fields `model` and `params_billions`. It reports parameter counts for 33 models. The identifier `gpt4omini` (GPT-4o mini) is present in the binary matrices but has no parameter count in the source metadata. Together, the CSV and this additional model identify the full pool of 34 models. The parameter counts are retained as recorded in the study. In the original analysis, sizes in billions are grouped into intervals with boundaries 0, 5, 10, 15, 50, 100 and 150. The intervals include their upper boundary; the first interval also includes zero. Models without a recorded size are not assigned a size category.
 
-## Supplementary Ordinal Data
+## Ordinal Evaluation Data
 
-`Data/Ordinal/Matrices/` contains seven matrices of ordinal values (0 to 3) from supplementary experiments in which models were asked to order answer options. `Data/Ordinal/Records/` contains the corresponding long format CSV exports. The columns are:
+`Data/Ordinal/Matrices/` contains seven matrices of ordinal values (0 to 3) from experiments in which models were asked to order answer options. `Data/Ordinal/Records/` contains the corresponding long format CSV exports. The columns are:
 
 | Field | Description |
 | --- | --- |
@@ -54,7 +54,7 @@ These experiments use 40 models, of which 33 also occur in the binary matrices. 
 
 The original missing values are preserved: 1,957 in MMLU and 6,236 in RACE, all for `falcon-7b-instruct`. RACE contains 79 additional records beyond the first occurrence of each model and question key. Values agree within each repeated key. All seven ordinal matrices can be reconstructed from the long format records, including the original missing entries. The original HellaSwag record field `dataset` uses the identifier `hella`. These features are retained rather than replaced or imputed. Missing matrix cells correspond to absent model and question records, not incorrect answers. The original ordinal analysis excludes missing values when calculating row and column means and replaces nonfinite centered edge weights with zero before running HITS. The release retains the original missing entries.
 
-## Supplementary TREC Data
+## TREC Evaluation Data
 
 `Data/TREC/` contains the original Average Precision (AP) matrix (`TREC.csv`) for 129 systems and 50 topics, with topics 401 to 450, and three derived matrices. The first column of `TREC.csv`, named `AP`, contains the original system identifiers. The remaining columns identify the topics. All entries are finite and between 0 and 1. The original lab analysis uses these data to investigate the effect of discretizing continuous effectiveness values. The exact TREC collection and run provenance are not established in the supplied sources.
 
@@ -66,9 +66,9 @@ All thresholds are computed separately for each topic across the 129 systems. Th
 
 `cluster_labels.csv` contains 50 cluster labels in the original topic column order, using a positional index starting at 0. The labels are computed using DBSCAN on the topic mean AP and topic hubness obtained from the original continuous AP matrix, after standardizing both features. The parameters are `eps=0.3` and `min_samples=5`. The value -1 denotes DBSCAN noise. The labels are not independent cluster assignments for the three discretized matrices.
 
-The ordinal and TREC materials are supplementary. They are not inputs to the reproduction notebook for Figures 2 and 3.
+The published analysis uses the binary effectiveness matrices. The ordinal and TREC data support additional analyses and are not inputs to the reproduction notebook for Figures 2 and 3.
 
-## Results
+## Analysis Results
 
 `Results/all_data.pkl` preserves the serialized results from the original analysis. The original notebook creates a dictionary keyed by the seven benchmark identifiers in the binary data table. Each benchmark entry contains the following fields:
 
@@ -89,7 +89,7 @@ The `clustering_data` columns are `aap`, `hubness_a`, `authority_a` and `cluster
 
 Start with `Data/Binary/` to analyze the evaluation outcomes used in the paper. Within each benchmark, use the model identifiers and question column names to identify observations. Question identifiers are local to each benchmark. Use `Data/models_list.csv` to associate models with their recorded parameter counts; an absent count is not zero.
 
-The supplementary ordinal data use a different model pool. Keep the binary and ordinal representations distinct, and account for the documented missing values and repeated records when using the ordinal data. Refer to the original benchmark sources cited in the paper if the question texts or other original resources are needed.
+The ordinal data use a different model pool. Keep the binary and ordinal representations distinct, and account for the documented missing values and repeated records when using the ordinal data. Refer to the original benchmark sources cited in the paper if the question texts or other original resources are needed.
 
 ## HITS and Clustering Parameters
 
@@ -126,7 +126,7 @@ jupyter lab
 
 Open the notebook and run all cells. The notebook checks the seven matrices and compares all 28 Spearman correlation coefficients against the values printed in the paper. It redraws both figures. The layout differs from the published figures, and the model with unknown size is displayed in gray. No model inference, external data downloads, or pickle loading are needed.
 
-This notebook reproduces the analysis of the supplied evaluation outcomes. It does not regenerate the original model responses or the supplementary experiments.
+This notebook reproduces the analysis of the supplied evaluation outcomes. It does not regenerate the original model responses or reproduce the additional ordinal and TREC analyses.
 
 ## Provenance and Integrity
 
