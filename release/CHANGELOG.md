@@ -9,6 +9,6 @@
 
 All 28 files in the original distribution are represented. Scientific values, model identifiers, question identifiers, missing values, and repeated records are unchanged. CSV line endings follow the original Git files rather than the previous OSF export. The binary analysis reproduces all 28 reported Spearman coefficients at the precision printed in the paper.
 
-## Original distribution
+## Version 1.0
 
-The original OSF distribution contained 28 files: the binary and ordinal data, the TREC evaluation data, the model metadata CSV, and the serialized results.
+Version 1.0 contained 28 files: the binary and ordinal data, the TREC evaluation data, the model metadata CSV, and the serialized results.
