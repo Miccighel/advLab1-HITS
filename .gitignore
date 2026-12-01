@@ -17,7 +17,7 @@ plotsLLM_00
 *.vscode
 ARCHIVE
 
-# Generated release files
+# Previous unversioned build outputs (local only)
 /release/Data/
 /release/Results/
 /release/source_manifest.json

@@ -1,0 +1,2 @@
+# Preserve the exact bytes of each published dataset snapshot.
+release/** -text
