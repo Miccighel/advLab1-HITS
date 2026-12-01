@@ -1,19 +1,11 @@
-# Rights and reuse
+# Rights and Reuse
 
-## Study materials
+This release contains evaluation outcomes, analysis results, software and documentation created by the study authors. The materials are provided to support research, reproduction of the published analyses and further investigations of evaluation benchmarks.
 
-This distribution contains evaluation outcomes and derived analysis results associated with the ECIR 2026 paper. It includes a notebook for reproducing the analysis.
+No additional license is assigned by this release. Any existing license for the OSF project or the original materials remains unchanged.
 
-The applicable license for the distributed study materials and analysis code must be confirmed by the rights holders before publication of this curated distribution. This file does not grant a new license or change any license that already applies to the original materials.
+The original benchmark datasets, model weights, TREC resources and software dependencies retain their respective rights and license terms. They are not redistributed as part of this release.
 
-## External materials
+When reusing the released materials, cite the associated paper and the dataset DOI (10.17605/OSF.IO/X2H6A). Document any changes or additional processing.
 
-The benchmark datasets, models, TREC resources, and software dependencies are subject to their respective rights and license terms. The release does not include the original benchmark question texts, model weights, or TREC document collections.
-
-Consult the original benchmark publications cited in the paper and their respective distribution terms when obtaining or reusing those resources. The provenance of the supplied evaluation outcomes and the specific permissions for redistribution should be confirmed with the study authors.
-
-## Attribution
-
-Cite the associated paper and dataset DOI when using the study materials. See `CITATION.cff` and `README.md`.
-
-For questions about rights or permissions, contact the study authors through the associated paper or OSF project.
+For questions about reuse, contact the study authors listed in `README.md`.
