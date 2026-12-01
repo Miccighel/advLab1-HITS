@@ -250,10 +250,10 @@
     },
     "README.md": {
       "source_path": "release/1.1/README.md",
-      "source_blob": "969bf75e76c402dd3041994d08e4cee47a67db6b",
+      "source_blob": "b805f983fe85716e387ba81c3c13d24358473840",
       "operation": "copy",
-      "size_bytes": 19535,
-      "sha256": "c8610944d8973c31954f81030000680fadd213e177b104cc5dbcf6b7a9ae6f25"
+      "size_bytes": 19673,
+      "sha256": "7a1e9c83089a0fb5ee968bb45e5e528b4030518ea00bd22e834f2bfdd8d2e81b"
     },
     "RIGHTS.md": {
       "source_path": "release/RIGHTS.md",

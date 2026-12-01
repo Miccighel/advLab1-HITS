@@ -61,7 +61,7 @@ The matrices contain 1,809,684 correctness values, with no missing entries. Ques
 
 ## Models
 
-The data contain 41 distinct model identifiers: 34 in the binary evaluation and 40 in the ordinal evaluation, with 33 models shared by both. The table lists all identifiers exactly as recorded in the matrices. Parameter counts are taken from `Data/models_list.csv` (fields `model` and `params_billions`). N/A indicates that no count is recorded in this file, not that the model has zero parameters. No external estimates are used.
+The binary evaluation includes 34 models and is the basis of the analyses presented in the paper. The ordinal evaluation includes 40 models and supports additional analyses. The two evaluations share 33 models, giving a total of 41 distinct model identifiers across the release. The table lists all identifiers exactly as recorded in the matrices. Parameter counts are taken from `Data/models_list.csv` (fields `model` and `params_billions`). N/A indicates that no count is recorded in this file, not that the model has zero parameters. No external estimates are used.
 
 | Model identifier | Parameters (billions) | Binary | Ordinal |
 | --- | ---: | :---: | :---: |
