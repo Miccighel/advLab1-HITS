@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this dataset or analysis, please cite the dataset and the associated paper."
+type: dataset
+title: "Analyzing AI Evaluation Benchmarks Through Information Retrieval and Network Science"
+authors:
+  - family-names: Simeoni
+    given-names: Gaia
+    orcid: "https://orcid.org/0009-0000-3294-4506"
+  - family-names: Soprano
+    given-names: Michael
+    orcid: "https://orcid.org/0000-0002-7337-7592"
+  - family-names: Lunardi
+    given-names: Riccardo
+    orcid: "https://orcid.org/0009-0001-5550-317X"
+  - family-names: Roitero
+    given-names: Kevin
+    orcid: "https://orcid.org/0000-0002-9191-3280"
+  - family-names: Mizzaro
+    given-names: Stefano
+    orcid: "https://orcid.org/0000-0002-2852-168X"
+doi: "10.17605/OSF.IO/X2H6A"
+url: "https://osf.io/x2h6a/"
+preferred-citation:
+  type: conference-paper
+  title: "Analyzing AI Evaluation Benchmarks Through Information Retrieval and Network Science"
+  authors:
+    - family-names: Simeoni
+      given-names: Gaia
+    - family-names: Soprano
+      given-names: Michael
+    - family-names: Lunardi
+      given-names: Riccardo
+    - family-names: Roitero
+      given-names: Kevin
+    - family-names: Mizzaro
+      given-names: Stefano
+  year: 2026
+  collection-title: "Advances in Information Retrieval"
+  publisher:
+    name: Springer
+    city: Cham
+  volume: 16484
+  start: 349
+  end: 359
+  doi: "10.1007/978-3-032-21300-6_25"

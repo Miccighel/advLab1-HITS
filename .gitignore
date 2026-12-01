@@ -16,3 +16,11 @@ plotsLLM_00
 *.venv
 *.vscode
 ARCHIVE
+
+# Generated release files
+/release/Data/
+/release/Results/
+/release/source_manifest.json
+/release/SHA256SUMS
+/original_releases/
+.ipynb_checkpoints/
