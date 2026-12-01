@@ -27,9 +27,23 @@ Model hubness measures the tendency of a model to perform well on easy questions
 
 The root directory contains this README, `CHANGELOG.md`, `CITATION.cff`, `RIGHTS.md`, `source_manifest.json` and `SHA256SUMS`. The complete distribution contains 36 files.
 
+## Benchmarks
+
+The seven multiple choice question answering benchmarks used in the binary and ordinal evaluations are listed below. References follow Section 3.2 of the associated paper.
+
+| Benchmark | Name or task | Original reference |
+| --- | --- | --- |
+| ARC-C | AI2 Reasoning Challenge (Challenge subset) | Clark et al. (2018), *Think You Have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge*. |
+| CRASS | Counterfactual reasoning | Frohberg and Binder (2022), *CRASS: A Novel Data Set and Benchmark to Test Counterfactual Reasoning of Large Language Models*. |
+| HellaSwag | Sentence completion | Zellers et al. (2019), *HellaSwag: Can a Machine Really Finish Your Sentence?* |
+| MMLU | Massive Multitask Language Understanding | Hendrycks et al. (2020), *Measuring Massive Multitask Language Understanding*. |
+| OpenBookQA | Open book question answering | Mihaylov et al. (2018), *Can a Suit of Armor Conduct Electricity? A New Dataset for Open Book Question Answering*. |
+| RACE | Reading comprehension from examinations | Lai et al. (2017), *RACE: Large-scale ReAding Comprehension Dataset From Examinations*. |
+| SciQ | Multiple choice science questions | Welbl et al. (2017), *Crowdsourcing Multiple Choice Science Questions*. |
+
 ## Binary Effectiveness Data
 
-`Data/Binary/` contains the seven matrices used in the paper. Each CSV has one row per model and one column per question. The first column, `model`, identifies the model. Each remaining column is named using the recorded question identifier. Values are 1 when the selected answer is correct and 0 otherwise. The paper uses a pool of 34 instruction tuned LLMs of different sizes and architectures, including the Llama, Mistral and Qwen families.
+`Data/Binary/` contains the seven matrices used in the paper. Each CSV has one row per model and one column per question. The first column, `model`, identifies the model. Each remaining column is named using the recorded question identifier. Values are 1 when the selected answer is correct and 0 otherwise. The paper uses a pool of 34 LLMs of different sizes and architectures.
 
 | Benchmark | File | Models | Questions |
 |---|---|---:|---:|
@@ -44,7 +58,56 @@ The root directory contains this README, `CHANGELOG.md`, `CITATION.cff`, `RIGHTS
 
 The matrices contain 1,809,684 correctness values, with no missing entries. Question identifiers are specific to each benchmark. The release contains evaluation outcomes, not the original question texts, answer options, or model weights.
 
-`Data/models_list.csv` contains the fields `model` and `params_billions`. It reports parameter counts for 33 models. The identifier `gpt4omini` (GPT-4o mini) is present in the binary matrices but has no parameter count in the source metadata. Together, the CSV and this additional model identify the full pool of 34 models. The parameter counts are retained as recorded in the study. In the original analysis, sizes in billions are grouped into intervals with boundaries 0, 5, 10, 15, 50, 100 and 150. The intervals include their upper boundary; the first interval also includes zero. Models without a recorded size are not assigned a size category. The labels `0-5B`, `6-10B`, `11-15B`, `16-50B`, `51-100B` and `101-150B` are display labels for these intervals; parameter counts need not be integers.
+
+## Models
+
+The data contain 41 distinct model identifiers: 34 in the binary evaluation and 40 in the ordinal evaluation, with 33 models shared by both. The table lists all identifiers exactly as recorded in the matrices. Parameter counts are taken from `Data/models_list.csv` (fields `model` and `params_billions`). N/A indicates that no count is recorded in this file, not that the model has zero parameters. No external estimates are used.
+
+| Model identifier | Parameters (billions) | Binary | Ordinal |
+| --- | ---: | :---: | :---: |
+| `aya-expanse-32b` | 32 | Yes | Yes |
+| `aya-expanse-8b` | 8 | Yes | Yes |
+| `bloom-560m` | 0.5 | Yes | Yes |
+| `bloom-7b1` | 7 | Yes | Yes |
+| `DeepSeek-R1-Distill-Llama-70B` | N/A | No | Yes |
+| `DeepSeek-R1-Distill-Llama-8B` | N/A | No | Yes |
+| `DeepSeek-R1-Distill-Qwen-32B` | N/A | No | Yes |
+| `EuroLLM-1.7B-Instruct` | 1.7 | Yes | Yes |
+| `EuroLLM-9B-Instruct` | 9 | Yes | Yes |
+| `falcon-7b-instruct` | 7 | Yes | Yes |
+| `gemma-1.1-2b-it` | 2.51 | Yes | Yes |
+| `gemma-1.1-7b-it` | 8.54 | Yes | Yes |
+| `gemma-2-27b-it` | 27.2 | Yes | Yes |
+| `gemma-2-2b-it` | 2 | Yes | Yes |
+| `gemma-2-9b-it` | 9.24 | Yes | Yes |
+| `gemma-3-12b-it` | N/A | No | Yes |
+| `gemma-3-1b-it` | N/A | No | Yes |
+| `gemma-3-27b-it` | N/A | No | Yes |
+| `gemma-3-4b-it` | N/A | No | Yes |
+| `gemma-7b-it` | 7 | Yes | Yes |
+| `gpt4omini` | N/A | Yes | No |
+| `Llama-3.1-Nemotron-70B-Instruct-HF` | 70 | Yes | Yes |
+| `Llama-3.2-1B-Instruct` | 1 | Yes | Yes |
+| `Meta-Llama-3-8B-Instruct` | 8 | Yes | Yes |
+| `Meta-Llama-3.1-70B-Instruct` | 70 | Yes | Yes |
+| `Meta-Llama-3.1-8B-Instruct` | 8 | Yes | Yes |
+| `Ministral-8B-Instruct-2410` | 8 | Yes | Yes |
+| `Mistral-7B-Instruct-v0.1` | 7 | Yes | Yes |
+| `Mistral-Large-Instruct-2411` | 123 | Yes | Yes |
+| `Mistral-Nemo-Base-2407` | 12 | Yes | Yes |
+| `Mistral-Nemo-Instruct-2407` | 12 | Yes | Yes |
+| `Mistral-Small-Instruct-2409` | 22 | Yes | Yes |
+| `Mixtral-8x7B-Instruct-v0.1` | 46 | Yes | Yes |
+| `Nemotron-Mini-4B-Instruct` | 4 | Yes | Yes |
+| `Phi-3-mini-128k-instruct` | 3.8 | Yes | Yes |
+| `Phi-3-mini-4k-instruct` | 3.8 | Yes | Yes |
+| `Pixtral-12B-2409` | 12 | Yes | Yes |
+| `Qwen2-VL-2B-Instruct` | 2 | Yes | Yes |
+| `Qwen2.5-72B-Instruct` | 72.7 | Yes | Yes |
+| `Qwen2.5-7B-Instruct` | 7.62 | Yes | Yes |
+| `zephyr-7b-beta` | 7 | Yes | Yes |
+
+The original analysis groups sizes in billions into intervals with boundaries 0, 5, 10, 15, 50, 100 and 150. The intervals include their upper boundary; the first also includes zero. Models without a recorded size are not assigned a size category. The labels `0-5B`, `6-10B`, `11-15B`, `16-50B`, `51-100B` and `101-150B` are display labels for these intervals; parameter counts need not be integers.
 
 ## Ordinal Evaluation Data
 
@@ -60,7 +123,7 @@ The matrices contain 1,809,684 correctness values, with no missing entries. Ques
 
 The matrices have `model` as the first column and question identifiers as the remaining columns. They are obtained by pivoting the records by model and question identifier, using `answer_index` as the value and the arithmetic mean for repeated keys. The source analysis divides the matrix values by 3 before computing means and HITS scores. The available sources do not specify the exact mapping from each integer to a rank of the correct answer or to an answer option. Do not assume a direction of preference or interpret the values as calibrated probabilities.
 
-These experiments use 40 models, of which 33 also occur in the binary matrices. The question identifier sets match the binary matrices within each benchmark. The two model pools are not identical: `gpt4omini` appears only in the binary matrices, and seven models appear only in the ordinal matrices (`DeepSeek-R1-Distill-Llama-70B`, `DeepSeek-R1-Distill-Llama-8B`, `DeepSeek-R1-Distill-Qwen-32B`, `gemma-3-12b-it`, `gemma-3-1b-it`, `gemma-3-27b-it` and `gemma-3-4b-it`). The source model metadata cover the 33 shared models. The original analysis compares binary and ordinal scores on their common model and question identifiers.
+These experiments use 40 models, of which 33 also occur in the binary matrices. The question identifier sets match the binary matrices within each benchmark. See the Models section for the complete membership of both pools and the available parameter counts. The original analysis compares binary and ordinal scores on their common model and question identifiers.
 
 ## Known Data Characteristics
 

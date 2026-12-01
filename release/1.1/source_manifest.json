@@ -249,11 +249,11 @@
       "sha256": "2d82830f598ca5aedc0fcc5a9a84e1b843c865cddbf0f2b5d2951bfbbd64cca1"
     },
     "README.md": {
-      "source_path": "release/README.md",
-      "source_blob": "41710309698bc6461634fa4321346bf6993a7edb",
+      "source_path": "release/1.1/README.md",
+      "source_blob": "969bf75e76c402dd3041994d08e4cee47a67db6b",
       "operation": "copy",
-      "size_bytes": 16679,
-      "sha256": "7661a48a5ac5ec73554a1da6afe754287d43a01d3d883f00d3a2c7e644d080e9"
+      "size_bytes": 19535,
+      "sha256": "c8610944d8973c31954f81030000680fadd213e177b104cc5dbcf6b7a9ae6f25"
     },
     "RIGHTS.md": {
       "source_path": "release/RIGHTS.md",
