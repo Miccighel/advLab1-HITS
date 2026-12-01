@@ -19,7 +19,10 @@ authors:
   - family-names: Mizzaro
     given-names: Stefano
     orcid: "https://orcid.org/0000-0002-2852-168X"
-doi: "10.17605/OSF.IO/X2H6A"
+identifiers:
+  - type: doi
+    value: "10.17605/OSF.IO/X2H6A"
+    description: "DOI of the OSF dataset project."
 url: "https://osf.io/x2h6a/"
 preferred-citation:
   type: conference-paper

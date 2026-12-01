@@ -15,7 +15,19 @@ Model hubness measures the tendency of a model to perform well on easy questions
 
 ## Dataset Structure
 
-`Data/` contains the binary matrices used in the paper, model metadata, and the ordinal and TREC evaluation data used in additional analyses. `Results/` contains the original serialized analysis results. `Code/` contains a notebook for reproducing Figures 2 and 3 and its software dependencies.
+`Data/` contains the binary matrices used in the paper, model metadata, and the ordinal and TREC evaluation data used in additional analyses. `Results/` contains the original serialized analysis results. `Code/` contains a notebook for reproducing Figures 2 and 3 and a list of software dependencies.
+
+| Component | Files | Description |
+| --- | ---: | --- |
+| `Data/Binary/` | 7 | Binary effectiveness matrices |
+| `Data/Ordinal/Matrices/` | 7 | Ordinal evaluation matrices |
+| `Data/Ordinal/Records/` | 7 | Records underlying the ordinal matrices |
+| `Data/TREC/` | 5 | Average precision, derived matrices and topic cluster labels |
+| `Data/models_list.csv` | 1 | Model parameter counts |
+| `Results/` | 1 | Serialized analysis results |
+| `Code/` | 2 | Analysis notebook and dependencies |
+
+The root directory contains this README, `CHANGELOG.md`, `CITATION.cff`, `RIGHTS.md`, `source_manifest.json` and `SHA256SUMS`. The complete distribution contains 36 files.
 
 ## Binary Effectiveness Data
 
@@ -34,7 +46,7 @@ Model hubness measures the tendency of a model to perform well on easy questions
 
 The matrices contain 1,809,684 correctness values, with no missing entries. Question identifiers are specific to each benchmark. The release contains evaluation outcomes, not the original question texts, answer options, or model weights.
 
-`Data/models_list.csv` contains the fields `model` and `params_billions`. It reports parameter counts for 33 models. The identifier `gpt4omini` (GPT-4o mini) is present in the binary matrices but has no parameter count in the source metadata. Together, the CSV and this additional model identify the full pool of 34 models. The parameter counts are retained as recorded in the study. In the original analysis, sizes in billions are grouped into intervals with boundaries 0, 5, 10, 15, 50, 100 and 150. The intervals include their upper boundary; the first interval also includes zero. Models without a recorded size are not assigned a size category.
+`Data/models_list.csv` contains the fields `model` and `params_billions`. It reports parameter counts for 33 models. The identifier `gpt4omini` (GPT-4o mini) is present in the binary matrices but has no parameter count in the source metadata. Together, the CSV and this additional model identify the full pool of 34 models. The parameter counts are retained as recorded in the study. In the original analysis, sizes in billions are grouped into intervals with boundaries 0, 5, 10, 15, 50, 100 and 150. The intervals include their upper boundary; the first interval also includes zero. Models without a recorded size are not assigned a size category. The labels `0-5B`, `6-10B`, `11-15B`, `16-50B`, `51-100B` and `101-150B` are display labels for these intervals; parameter counts need not be integers.
 
 ## Ordinal Evaluation Data
 
@@ -50,9 +62,11 @@ The matrices contain 1,809,684 correctness values, with no missing entries. Ques
 
 The matrices have `model` as the first column and question identifiers as the remaining columns. They are obtained by pivoting the records by model and question identifier, using `answer_index` as the value and the arithmetic mean for repeated keys. The source analysis divides the matrix values by 3 before computing means and HITS scores. The available sources do not specify the exact mapping from each integer to a rank of the correct answer or to an answer option. Do not assume a direction of preference or interpret the values as calibrated probabilities.
 
-These experiments use 40 models, of which 33 also occur in the binary matrices. The question identifier sets match the binary matrices within each benchmark. The two model pools are not identical: `gpt4omini` appears only in the binary matrices, and seven models appear only in the ordinal matrices. The source model metadata cover the 33 shared models. The original analysis compares binary and ordinal scores on their common model and question identifiers.
+These experiments use 40 models, of which 33 also occur in the binary matrices. The question identifier sets match the binary matrices within each benchmark. The two model pools are not identical: `gpt4omini` appears only in the binary matrices, and seven models appear only in the ordinal matrices (`DeepSeek-R1-Distill-Llama-70B`, `DeepSeek-R1-Distill-Llama-8B`, `DeepSeek-R1-Distill-Qwen-32B`, `gemma-3-12b-it`, `gemma-3-1b-it`, `gemma-3-27b-it` and `gemma-3-4b-it`). The source model metadata cover the 33 shared models. The original analysis compares binary and ordinal scores on their common model and question identifiers.
 
 ## Known Data Characteristics
+
+The seven ordinal matrices contain 2,129,040 cells, of which 2,120,847 contain recorded values. The seven record files contain 2,120,926 rows, including repeated keys.
 
 The original missing values are preserved: 1,957 in MMLU and 6,236 in RACE, all for `falcon-7b-instruct`. RACE contains 79 additional records beyond the first occurrence of each model and question key. Values agree within each repeated key. All seven ordinal matrices can be reconstructed from the long format records, including the original missing entries. The original HellaSwag record field `dataset` uses the identifier `hella`. These features are retained rather than replaced or imputed. Missing matrix cells correspond to absent model and question records, not incorrect answers. The original ordinal analysis excludes missing values when calculating row and column means and replaces nonfinite centered edge weights with zero before running HITS. The release retains the original missing entries.
 
@@ -66,7 +80,7 @@ All thresholds are computed separately for each topic across the 129 systems. Th
 - `TREC_q3.csv`: 1 when the score is at least the topic third quartile, otherwise 0.
 - `TREC_quartiles.csv`: four categories based on the 25th, 50th and 75th percentiles. Values at or below the first quartile map to 0, values above the first and at or below the second map to 1/3, values above the second and at or below the third map to 2/3, and values above the third map to 1. The source uses pandas quantiles with linear interpolation and right closed intervals.
 
-`cluster_labels.csv` contains 50 cluster labels in the original topic column order, using a positional index starting at 0. The labels are computed using DBSCAN on the topic mean AP and topic hubness obtained from the original continuous AP matrix, after standardizing both features. The parameters are `eps=0.3` and `min_samples=5`. The value -1 denotes DBSCAN noise. The labels are not independent cluster assignments for the three discretized matrices.
+`cluster_labels.csv` contains 50 cluster labels in the original topic column order, using a positional index starting at 0. The labels are computed using DBSCAN on the topic mean AP and topic hubness obtained from the original continuous AP matrix, after standardizing both features. The parameters are `eps=0.3` and `min_samples=5`. The value -1 denotes DBSCAN noise. The recorded labels are 0, 1, 2 and 3 for 10, 20, 6 and 5 topics, respectively, and -1 for 9 topics. The labels are not independent cluster assignments for the three discretized matrices.
 
 The published analysis uses the binary effectiveness matrices. The ordinal and TREC data support additional analyses and are not inputs to the reproduction notebook for Figures 2 and 3.
 
@@ -99,7 +113,7 @@ For a binary effectiveness matrix E with r model rows and n question columns, mo
 
 The model to question block B is E with each row mean subtracted. The question to model block C is the transpose of E with each column mean subtracted. The full adjacency matrix has blocks `[[0, B], [C, 0]]`, with zero blocks for edges within each node type. The row and column effects are removed separately, not by subtracting both means from the same block.
 
-The implementation initializes the hub vector uniformly with L1 norm 1 and the authority vector with ones. Each iteration computes the unnormalized authority vector using the transpose of the adjacency matrix and the previous hub vector, then computes the unnormalized hub vector using the adjacency matrix and that authority vector. Each resulting vector is normalized by its L1 norm across all model and question nodes together. Iteration stops when both L1 differences from the previous vectors are at most `1e-7`. The resulting signed scores are not probabilities and are interpreted within their benchmark and node type.
+The implementation initializes the hub vector uniformly with L1 norm 1 and the authority vector with ones. Each iteration computes the unnormalized authority vector using the transpose of the adjacency matrix and the previous hub vector, then computes the unnormalized hub vector using the adjacency matrix and that authority vector. Each resulting vector is normalized by its L1 norm across all model and question nodes together. Iteration stops when both L1 differences from the previous vectors are at most `1e-7`. The reproduction notebook also sets a maximum of 100,000 iterations as a safeguard and raises an error if convergence is not reached. The resulting signed scores are not probabilities and are interpreted within their benchmark and node type.
 
 The paper analysis clusters questions using their ease and hubness, standardized with `StandardScaler`. DBSCAN uses Euclidean distance and `min_samples=5` for every benchmark.
 
@@ -119,7 +133,7 @@ The analysis reports Spearman rank correlations for model effectiveness and hubn
 
 The notebook `Code/HITS-Benchmark-Analysis.ipynb` reproduces the numerical results of Figures 2 and 3 directly from the binary matrices and model metadata. It retains the original HITS normalization and DBSCAN parameters, using rectangular matrix products to reduce memory requirements.
 
-The dependencies are listed in `Code/requirements.txt`. From the release root, use an environment with Python 3.13:
+The dependencies are listed in `Code/requirements.txt`. The listed dependency versions were tested with Python 3.13.5. From the release root, activate a Python 3.13 environment and run:
 
 ```bash
 python -m pip install -r Code/requirements.txt
@@ -128,7 +142,7 @@ jupyter lab
 
 Open the notebook and run all cells. The notebook checks the seven matrices and compares all 28 Spearman correlation coefficients against the values printed in the paper. It redraws both figures. The layout differs from the published figures, and the model with unknown size is displayed in gray. No model inference, external data downloads, or pickle loading are needed.
 
-This notebook reproduces the analysis of the supplied evaluation outcomes. It does not regenerate the original model responses or reproduce the additional ordinal and TREC analyses.
+This notebook reproduces the published analysis of the supplied evaluation outcomes. It does not regenerate model responses or reproduce the additional ordinal and TREC analyses. The released data do not specify the exact model prompts, inference settings or benchmark revision identifiers needed to repeat the original evaluation.
 
 ## Provenance and Integrity
 
@@ -150,7 +164,7 @@ The evaluation outputs, analysis code and supporting documentation are provided 
 
 Simeoni, G., Soprano, M., Lunardi, R., Roitero, K., & Mizzaro, S. (2026). Analyzing AI Evaluation Benchmarks Through Information Retrieval and Network Science. In R. Campos et al. (Eds.), *Advances in Information Retrieval: 48th European Conference on Information Retrieval, ECIR 2026, Delft, The Netherlands, March 29–April 2, 2026, Proceedings, Part II* (Lecture Notes in Computer Science, vol. 16484, pp. 349–359). Springer, Cham. https://doi.org/10.1007/978-3-032-21300-6_25
 
-When using the dataset, cite the paper, specify version 1.1, and include the dataset DOI: https://doi.org/10.17605/OSF.IO/X2H6A. Machine readable citation metadata are provided in `CITATION.cff`.
+When using the dataset, cite the paper and identify dataset version 1.1. The DOI https://doi.org/10.17605/OSF.IO/X2H6A identifies the OSF project rather than a separate DOI for version 1.1. Machine readable citation metadata are provided in `CITATION.cff`.
 
 ## Contact
 
