@@ -1,6 +1,7 @@
 cff-version: 1.2.0
-message: "If you use this dataset or analysis, please cite the dataset and the associated paper."
+message: "Please cite the associated paper and dataset, specifying version 1.1 when using this distribution."
 type: dataset
+version: "1.1"
 title: "Analyzing AI Evaluation Benchmarks Through Information Retrieval and Network Science"
 authors:
   - family-names: Simeoni

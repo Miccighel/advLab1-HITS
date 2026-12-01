@@ -1,6 +1,6 @@
 # Changelog
 
-## Curated distribution
+## Version 1.1
 
 - Organized the seven binary matrices, seven ordinal matrices, seven ordinal record files, and five TREC files into separate data directories.
 - Preserved the original serialized results and regenerated the model metadata CSV from the source JSON.
@@ -11,4 +11,4 @@ All 28 files in the original distribution are represented. Scientific values, mo
 
 ## Original distribution
 
-The original OSF distribution contained 28 files: the binary and ordinal data, the supplementary TREC data, the model metadata CSV, and the serialized results.
+The original OSF distribution contained 28 files: the binary and ordinal data, the TREC evaluation data, the model metadata CSV, and the serialized results.

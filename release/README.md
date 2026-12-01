@@ -2,6 +2,8 @@
 
 This release contains the data and supporting material associated with the paper **“Analyzing AI Evaluation Benchmarks Through Information Retrieval and Network Science”**, published at ECIR 2026.
 
+Dataset version: 1.1.
+
 ## Study Overview
 
 The study investigates the structure of large language model (LLM) evaluation benchmarks using methods from information retrieval and network science. Following Section 3.1 of the paper, we apply an extended form of Kleinberg’s HITS algorithm to a fully connected, weighted bipartite graph of models and questions. The graph uses separate row and column centered effectiveness values as directed edge weights.
@@ -148,7 +150,7 @@ The evaluation outputs, analysis code and supporting documentation are provided 
 
 Simeoni, G., Soprano, M., Lunardi, R., Roitero, K., & Mizzaro, S. (2026). Analyzing AI Evaluation Benchmarks Through Information Retrieval and Network Science. In R. Campos et al. (Eds.), *Advances in Information Retrieval: 48th European Conference on Information Retrieval, ECIR 2026, Delft, The Netherlands, March 29–April 2, 2026, Proceedings, Part II* (Lecture Notes in Computer Science, vol. 16484, pp. 349–359). Springer, Cham. https://doi.org/10.1007/978-3-032-21300-6_25
 
-When using the dataset, cite the paper and include the dataset DOI: https://doi.org/10.17605/OSF.IO/X2H6A. Machine readable citation metadata are provided in `CITATION.cff`.
+When using the dataset, cite the paper, specify version 1.1, and include the dataset DOI: https://doi.org/10.17605/OSF.IO/X2H6A. Machine readable citation metadata are provided in `CITATION.cff`.
 
 ## Contact
 
